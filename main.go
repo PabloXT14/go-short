@@ -18,7 +18,9 @@ func main() {
 }
 
 func run() error {
-	handler := api.NewHandler()
+	db := make(map[string]string)
+
+	handler := api.NewHandler(db)
 
 	server := http.Server{
 		ReadTimeout:  10 * time.Second,
