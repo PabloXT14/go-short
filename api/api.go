@@ -77,7 +77,15 @@ func handlePost(db map[string]string) http.HandlerFunc {
 
 func handleGet(db map[string]string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		code := chi.URLParam(r, "code")
 
+		url, ok := db[code]
+		if ok != true {
+			sendJSON(w, Response{Error: "code not found"}, http.StatusNotFound)
+			return
+		}
+
+		http.Redirect(w, r, url, http.StatusPermanentRedirect)
 	}
 }
 
